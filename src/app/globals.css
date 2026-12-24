@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #071b33;
+  --navy-deep: #041426;
+  --navy-mid: #0b4057;
+  --teal: #078a8c;
+  --teal-dark: #066e70;
+  --cyan: #26c7d9;
+  --cyan-soft: #64d6dc;
+  --light: #f4f8fa;
+  --surface: #ffffff;
+  --text: #243445;
+  --text-muted: #4b6173;
+  --border: #dce8eb;
+  --border-strong: #768b99;
+  --pill-bg: #e6f6f7;
+  --pill-text: #066b6d;
+  --error: #b42318;
+  --error-bg: #fef3f2;
+  --success: #067647;
+  --success-bg: #ecfdf3;
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-mid: var(--navy-mid);
+  --color-teal: var(--teal);
+  --color-teal-dark: var(--teal-dark);
+  --color-cyan: var(--cyan);
+  --color-cyan-soft: var(--cyan-soft);
+  --color-light: var(--light);
+  --color-surface: var(--surface);
+  --color-body: var(--text);
+  --color-muted: var(--text-muted);
+  --color-border: var(--border);
+  --font-sans: var(--font-inter), "Inter", Arial, Helvetica, sans-serif;
+  --font-heading: var(--font-jakarta), "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+}
+
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+html {
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  text-wrap: balance;
+}
+
+/* High-contrast accessible focus indicators */
+:where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.on-dark :where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+  outline-color: var(--cyan);
+}
+
+/* Canonical visually hidden utility (remains in accessibility tree) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Skip link styling when focused */
+.skip-link:focus-visible {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  background-color: var(--navy);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  box-shadow: 0 10px 25px rgba(7, 27, 51, 0.28);
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+/* Corporate hero gradient */
+.hedexco-hero {
+  background: linear-gradient(135deg, var(--navy) 0%, #092c46 52%, var(--navy-mid) 100%);
+}
+
+/* Pill tag matching HEDEXCO identity with WCAG AA contrast */
+.hedexco-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.375rem 0.875rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background-color: var(--pill-bg);
+  color: var(--pill-text);
+  border: 1px solid #cce9ec;
+}
+
+.hedexco-pill-dark {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.375rem 0.875rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background-color: rgba(38, 199, 217, 0.14);
+  color: #cff6fa;
+  border: 1px solid rgba(100, 214, 220, 0.35);
+}
+
+/* Accessible form controls (prevent iOS zoom + adequate border contrast + :user-invalid) */
+.hedexco-input {
+  width: 100%;
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-block-size: 48px;
+  padding: 0.75rem 0.95rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 0.5rem;
+  background-color: #ffffff;
+  color: var(--text);
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+@media (pointer: coarse) {
+  .hedexco-input {
+    min-block-size: 52px;
+  }
+}
+
+.hedexco-input:hover {
+  border-color: var(--navy);
+}
+
+.hedexco-input:focus {
+  border-color: var(--teal-dark);
+}
+
+.hedexco-input:is(:user-invalid, .user-invalid-fallback, [aria-invalid="true"]) {
+  border-color: var(--error);
+  background-color: var(--error-bg);
+}
+
+.hedexco-input:is(:user-valid, .user-valid-fallback):not([aria-invalid="true"]) {
+  border-color: var(--teal);
+}
+
+/* Accessible Tabs horizontal scroller with scroll-driven edge fade */
+.hedexco-tablist-scroller {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: inline proximity;
+  scroll-padding-inline: 2.5rem;
+  --fade-size: 2.5rem;
+  --fade-dir: right;
+  --fade-start-pos: 0;
+  --fade-end-pos: 100%;
+  mask:
+    linear-gradient(black, black) no-clip subtract,
+    linear-gradient(to var(--fade-dir), black, transparent) var(--fade-start-pos) 0 / var(--fade-start) 100% no-repeat no-clip,
+    linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 / var(--fade-end) 100% no-repeat no-clip;
+  animation: hedexco-reveal-fade-start linear both, hedexco-hide-fade-end linear both;
+  animation-timeline: scroll(self inline);
+  animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+}
+
+.hedexco-tablist-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes hedexco-reveal-fade-start {
+  to {
+    --fade-start: var(--fade-size);
+  }
+}
+
+@keyframes hedexco-hide-fade-end {
+  from {
+    --fade-end: var(--fade-size);
+  }
+}
+
+/* Selected tab indicator using border on pseudo-element so Forced Colors Mode preserves it */
+.hedexco-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  white-space: nowrap;
+  min-block-size: 48px;
+}
+
+.hedexco-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--teal);
+}
+
+@media (forced-colors: active) {
+  .hedexco-tab[aria-selected="true"]::after {
+    border-block-end-color: Highlight;
+  }
+
+  .nav-link[aria-current="page"]::after {
+    border-block-end-color: Highlight;
+  }
+}
+
+/* Current-page indicator on navigation links (non-color underline shape) */
+.nav-link {
+  position: relative;
+}
+
+.nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -4px;
+  border-block-end: 2.5px solid var(--teal);
+}
+
+/* Responsive native popover mobile menu */
+@supports not selector(:popover-open) {
+  .hedexco-mobile-popover[popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+.hedexco-mobile-popover {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 4.75rem;
+  inset-inline-end: 1rem;
+  inline-size: min(88dvw, 22rem);
+  max-inline-size: calc(100dvw - 2rem);
+  max-block-size: calc(100dvh - 6rem);
+  overflow: auto;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  background-color: #ffffff;
+  box-shadow: 0 20px 45px rgba(7, 27, 51, 0.18);
+  padding: 0.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hedexco-mobile-popover {
+    opacity: 0;
+    translate: 0 -8px;
+    transition:
+      opacity 180ms ease-out,
+      translate 180ms ease-out,
+      display 180ms ease-out,
+      overlay 180ms ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  .hedexco-mobile-popover:is(:popover-open, .\:popover-open) {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .hedexco-mobile-popover:is(:popover-open, .\:popover-open) {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+  }
+}
+
+/* Subtle interactive elevation only when reduced motion is not requested */
+.hedexco-card-hover {
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hedexco-card-hover {
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 240ms ease;
+  }
+
+  .hedexco-card-hover:hover {
+    transform: translateY(-3px);
+  }
+}
