@@ -4,12 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
-import { HOME_UTILITY_NAV, PRIMARY_NAV, SITE_META } from "@/data/site";
+import { PRIMARY_NAV, SITE_META } from "@/data/site";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const navItems = isHome ? HOME_UTILITY_NAV : PRIMARY_NAV;
+  const navItems = PRIMARY_NAV;
 
   const menuId = useId();
   const popoverRef = useRef<HTMLDivElement>(null);
@@ -89,15 +89,15 @@ export function SiteHeader() {
           <span>{SITE_META.brand}</span>
         </Link>
 
-        {/* Single semantic navigation landmark:
-            On "/", only in-page utility anchors (About / Contact) appear so the 3 themed practice panels remain the only 3 page links. */}
+        {/* Single semantic navigation landmark consistent across all pages */}
         <nav aria-label="Primary" className="flex items-center">
           <ul className="hidden items-center gap-1 md:flex" role="list">
             {navItems.map((item) => {
               const current = isCurrentRoute(item.href, item.matchExact);
               const isContact = item.label === "Contact";
+              const isAbout = item.label === "About";
               const targetHref =
-                isContact && !isHome ? "#contact" : item.href;
+                isContact ? "#contact" : isAbout && isHome ? "#about" : item.href;
 
               return (
                 <li key={item.href}>
@@ -146,8 +146,9 @@ export function SiteHeader() {
               {navItems.map((item) => {
                 const current = isCurrentRoute(item.href, item.matchExact);
                 const isContact = item.label === "Contact";
+                const isAbout = item.label === "About";
                 const targetHref =
-                  isContact && !isHome ? "#contact" : item.href;
+                  isContact ? "#contact" : isAbout && isHome ? "#about" : item.href;
 
                 return (
                   <li key={item.href}>
