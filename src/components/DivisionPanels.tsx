@@ -52,8 +52,8 @@ export function DivisionPanels() {
               </span>
             </div>
 
-            {/* Bottom content stack */}
-            <div className="relative z-10 mt-14 flex flex-col">
+            {/* Content stack aligned to top, with CTA pinned to bottom */}
+            <div className="relative z-10 mt-14 flex flex-1 flex-col">
               <h2 className="font-heading text-2xl font-bold leading-snug tracking-tight text-white sm:text-[26px]">
                 {panel.title}
               </h2>
@@ -69,16 +69,18 @@ export function DivisionPanels() {
                 ))}
               </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-white/15 pt-5 text-sm font-bold text-white">
-                <span className="transition-colors group-hover:text-cyan-soft">
-                  {panel.ctaLabel}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 transition-all duration-300 group-hover:border-cyan group-hover:bg-teal group-hover:text-white motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
-                >
-                  <ArrowUpRight className="h-4 w-4" />
-                </span>
+              <div className="mt-auto pt-6">
+                <div className="flex items-center justify-between border-t border-white/15 pt-5 text-sm font-bold text-white">
+                  <span className="transition-colors group-hover:text-cyan-soft">
+                    {panel.ctaLabel}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 transition-all duration-300 group-hover:border-cyan group-hover:bg-teal group-hover:text-white motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                  >
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                </div>
               </div>
             </div>
           </Link>
