@@ -4,12 +4,6 @@ export interface NavItem {
   matchExact?: boolean;
 }
 
-export interface Leader {
-  name: string;
-  role: string;
-  initials: string;
-}
-
 export interface ContactInfo {
   organization: string;
   addressLines: string[];
@@ -58,16 +52,6 @@ export const ABOUT_CONTENT = {
   governanceNote:
     "Corporate registration, regional office footprint, and partner credentials beyond those stated on this site are marked [CLIENT TO CONFIRM] pending final client verification.",
 } as const;
-
-export const LEADERSHIP: Leader[] = [
-  { name: "Abhishek Goil", role: "CEO", initials: "AG" },
-  { name: "Dr. Varun Sharma", role: "Chief Scientific Advisor", initials: "VS" },
-  { name: "Dr. Raghavendra Reddy", role: "Chief Clinical Advisor", initials: "RR" },
-  { name: "Dr. Amit Talele", role: "Chief Business Advisor", initials: "AT" },
-  { name: "Priya Batra", role: "Director, Operations", initials: "PB" },
-  { name: "Richa Khetwani", role: "Director, Finance", initials: "RK" },
-  { name: "Shriram Vedapuri", role: "Chief Marketing Advisor", initials: "SV" },
-];
 
 export const CONTACT_INFO: ContactInfo = {
   organization: "HEDEXCO™",

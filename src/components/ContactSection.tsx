@@ -227,109 +227,125 @@ export function ContactSection({
   const formHeadingId = `${uid}-contact-heading`;
 
   return (
-    <section id="contact" className="border-t border-border bg-white py-20 sm:py-24">
+    <section id="contact" className="bg-alabaster py-20 sm:py-24">
       {/* Centralized polite live region for deferred blur error announcements */}
       <div aria-live="polite" className="visually-hidden">
         {liveAnnouncement}
       </div>
 
-      <div className="mx-auto max-w-[1160px] px-5 sm:px-6">
-        <ScrollReveal className="grid gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Left column: Contact details from baseline HTML */}
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-6">
+        <ScrollReveal className="grid gap-10 lg:grid-cols-12 lg:gap-11">
+          {/* Left column: Prototype 02 oceanic gradient rounded contact card */}
           <div className="lg:col-span-5">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-dark">
-              CONTACT
-            </p>
-            <h2
-              id={formHeadingId}
-              className="mt-2.5 font-heading text-3xl font-bold leading-tight tracking-tight text-navy sm:text-[34px]"
-            >
-              {heading}
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-muted">{intro}</p>
+            <div className="on-dark relative flex h-full flex-col justify-between overflow-hidden rounded-[28px] bg-gradient-to-br from-navy via-[#09364c] to-[#084f5e] p-8 text-white shadow-[0_24px_50px_-14px_rgba(7,27,51,0.28)] sm:p-9">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 420 420"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute inset-0 h-full w-full opacity-25"
+              >
+                <circle cx="350" cy="70" r="130" fill="none" stroke="#64D6DC" strokeWidth="1.2" />
+                <circle cx="60" cy="360" r="100" fill="#26C7D9" fillOpacity="0.18" />
+              </svg>
 
-            <div className="mt-8 space-y-5 rounded-2xl border border-border bg-light p-6">
-              <div className="flex items-start gap-3.5">
-                <span
-                  aria-hidden="true"
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-teal-dark shadow-2xs ring-1 ring-border"
+              <div className="relative z-10">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-soft">
+                  CONNECT WITH US
+                </p>
+                <h2
+                  id={formHeadingId}
+                  className="mt-2.5 font-heading text-3xl font-semibold leading-tight tracking-tight text-white sm:text-[34px]"
                 >
-                  <MapPin className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-muted">
-                    Office Address
-                  </p>
-                  <p className="mt-1 text-sm font-medium leading-relaxed text-navy">
-                    {CONTACT_INFO.addressLines.map((line, i) => (
-                      <span key={line}>
-                        {line}
-                        {i < CONTACT_INFO.addressLines.length - 1 && <br />}
-                      </span>
-                    ))}
-                  </p>
-                </div>
+                  {heading}
+                </h2>
+                <p className="mt-4 text-sm leading-relaxed text-[#d4e8ee] sm:text-[15px]">
+                  {intro}
+                </p>
               </div>
 
-              <div className="flex items-start gap-3.5">
-                <span
-                  aria-hidden="true"
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-teal-dark shadow-2xs ring-1 ring-border"
-                >
-                  <Phone className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-muted">
-                    Phone
-                  </p>
-                  <p className="mt-1 flex flex-col gap-1 text-sm font-medium text-navy sm:flex-row sm:flex-wrap sm:gap-x-2">
-                    {CONTACT_INFO.phones.map((phone, i) => (
-                      <span key={phone.href}>
-                        <a
-                          href={phone.href}
-                          className="underline decoration-teal/40 underline-offset-4 transition-colors hover:text-teal-dark"
-                        >
-                          {phone.display}
-                        </a>
-                        {i === 0 && (
-                          <span className="hidden sm:inline" aria-hidden="true">
-                            {" "}
-                            /{" "}
-                          </span>
-                        )}
-                      </span>
-                    ))}
-                  </p>
+              <div className="relative z-10 mt-8 space-y-5 border-t border-white/15 pt-7">
+                <div className="flex items-start gap-3.5">
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-cyan-soft ring-1 ring-white/15"
+                  >
+                    <MapPin className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-cyan-soft">
+                      Office Address
+                    </p>
+                    <p className="mt-1 text-sm font-medium leading-relaxed text-[#e6f3f6]">
+                      {CONTACT_INFO.addressLines.map((line, i) => (
+                        <span key={line}>
+                          {line}
+                          {i < CONTACT_INFO.addressLines.length - 1 && <br />}
+                        </span>
+                      ))}
+                    </p>
+                  </div>
                 </div>
-              </div>
 
-              <div className="flex items-start gap-3.5">
-                <span
-                  aria-hidden="true"
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-teal-dark shadow-2xs ring-1 ring-border"
-                >
-                  <Mail className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-muted">
-                    Email
-                  </p>
-                  <p className="mt-1 text-sm font-medium text-navy">
-                    <a
-                      href={`mailto:${CONTACT_INFO.email}`}
-                      className="underline decoration-teal/40 underline-offset-4 transition-colors hover:text-teal-dark"
-                    >
-                      {CONTACT_INFO.email}
-                    </a>
-                  </p>
+                <div className="flex items-start gap-3.5">
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-cyan-soft ring-1 ring-white/15"
+                  >
+                    <Phone className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-cyan-soft">
+                      Phone
+                    </p>
+                    <p className="mt-1 flex flex-col gap-1 text-sm font-medium text-[#e6f3f6] sm:flex-row sm:flex-wrap sm:gap-x-2">
+                      {CONTACT_INFO.phones.map((phone, i) => (
+                        <span key={phone.href}>
+                          <a
+                            href={phone.href}
+                            className="underline decoration-cyan-soft/45 underline-offset-4 transition-colors hover:text-white hover:decoration-cyan"
+                          >
+                            {phone.display}
+                          </a>
+                          {i === 0 && (
+                            <span className="hidden sm:inline" aria-hidden="true">
+                              {" "}
+                              /{" "}
+                            </span>
+                          )}
+                        </span>
+                      ))}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5">
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-cyan-soft ring-1 ring-white/15"
+                  >
+                    <Mail className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-cyan-soft">
+                      Email
+                    </p>
+                    <p className="mt-1 text-sm font-medium text-[#e6f3f6]">
+                      <a
+                        href={`mailto:${CONTACT_INFO.email}`}
+                        className="underline decoration-cyan-soft/45 underline-offset-4 transition-colors hover:text-white hover:decoration-cyan"
+                      >
+                        {CONTACT_INFO.email}
+                      </a>
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right column: Validated enquiry form posting to /api/contact */}
+          {/* Right column: Clean structured validated enquiry form (Prototype 02 rounded 28px card) */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-border bg-white p-6 shadow-sm sm:p-8">
+            <div className="rounded-[28px] border border-border bg-white p-7 bio-shadow sm:p-9">
               {status === "success" ? (
                 <div
                   role="status"
@@ -580,7 +596,7 @@ export function ContactSection({
                     <button
                       type="submit"
                       disabled={status === "submitting"}
-                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-teal-dark px-6 py-3 text-sm font-bold text-white shadow-xs transition-colors hover:bg-teal disabled:cursor-not-allowed disabled:opacity-70"
+                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-teal-dark px-7 py-3 text-sm font-bold text-white shadow-xs transition-colors hover:bg-teal disabled:cursor-not-allowed disabled:opacity-70"
                     >
                       {status === "submitting" ? (
                         <>

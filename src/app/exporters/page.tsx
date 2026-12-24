@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, Info } from "lucide-react";
 import { EXPORTERS_CONTENT } from "@/data/exporters";
-import { ThemeBackground } from "@/components/ThemeBackgrounds";
 import {
   HeroEntrance,
   HeroItem,
@@ -23,53 +23,71 @@ export const metadata: Metadata = {
 export default function ExportersPage() {
   return (
     <main id="main-content" className="flex-1">
-      {/* Themed Gradient Hero */}
-      <section className="on-dark relative overflow-hidden bg-navy py-16 sm:py-20 lg:py-24">
-        <div aria-hidden="true" className="absolute inset-0">
-          <ThemeBackground
-            theme="exporters"
-            className="h-full w-full object-cover opacity-55"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#071b33]/95 via-[#071b33]/82 to-[#071b33]/55" />
+      {/* Biomorphic Oceanic Hero with bespoke Global Trade visual */}
+      <section className="on-dark hedexco-hero relative overflow-hidden pb-24 pt-14 sm:pb-28 sm:pt-16 lg:pb-32 lg:pt-20">
+        <div className="relative z-10 mx-auto max-w-[1200px] px-5 sm:px-6">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <HeroEntrance className="lg:col-span-7">
+              <HeroItem>
+                <Link
+                  href="/"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#b9dce4] transition-colors hover:text-white"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>All Practices</span>
+                </Link>
+              </HeroItem>
+              <HeroItem>
+                <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-cyan-soft">
+                  {EXPORTERS_CONTENT.hero.eyebrow}
+                </p>
+              </HeroItem>
+              <HeroItem>
+                <h1 className="mt-3 font-heading text-3xl font-semibold leading-[1.12] tracking-tight text-white sm:text-[44px]">
+                  {EXPORTERS_CONTENT.hero.heading}
+                </h1>
+              </HeroItem>
+              <HeroItem>
+                <p className="mt-5 text-base leading-relaxed text-[#d9e8ed] sm:text-lg">
+                  {EXPORTERS_CONTENT.hero.lead}
+                </p>
+              </HeroItem>
+              <HeroItem>
+                <div className="mt-7 flex flex-wrap gap-2">
+                  {EXPORTERS_CONTENT.hero.pills.map((pill) => (
+                    <span key={pill} className="hedexco-pill-dark">
+                      {pill}
+                    </span>
+                  ))}
+                </div>
+              </HeroItem>
+            </HeroEntrance>
+
+            <HeroEntrance className="lg:col-span-5">
+              <HeroItem>
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[32px] border border-cyan-soft/35 bg-navy shadow-[0_28px_60px_-14px_rgba(3,12,24,0.5)]">
+                  <Image
+                    src="/images/practice-exporters.png"
+                    alt="International trade logistics corridor and precision industrial architecture at twilight"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover"
+                  />
+                </div>
+              </HeroItem>
+            </HeroEntrance>
+          </div>
         </div>
 
-        <div className="relative z-10 mx-auto max-w-[1160px] px-5 sm:px-6">
-          <HeroEntrance className="max-w-3xl">
-            <HeroItem>
-              <Link
-                href="/"
-                className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#b9dce4] transition-colors hover:text-white"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>All Practices</span>
-              </Link>
-            </HeroItem>
-            <HeroItem>
-              <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-cyan-soft">
-                {EXPORTERS_CONTENT.hero.eyebrow}
-              </p>
-            </HeroItem>
-            <HeroItem>
-              <h1 className="mt-3 font-heading text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl">
-                {EXPORTERS_CONTENT.hero.heading}
-              </h1>
-            </HeroItem>
-            <HeroItem>
-              <p className="mt-5 text-base leading-relaxed text-[#d9e8ed] sm:text-lg">
-                {EXPORTERS_CONTENT.hero.lead}
-              </p>
-            </HeroItem>
-            <HeroItem>
-              <div className="mt-7 flex flex-wrap gap-2">
-                {EXPORTERS_CONTENT.hero.pills.map((pill) => (
-                  <span key={pill} className="hedexco-pill-dark">
-                    {pill}
-                  </span>
-                ))}
-              </div>
-            </HeroItem>
-          </HeroEntrance>
-        </div>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 88"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute -bottom-px left-0 h-14 w-full sm:h-16"
+        >
+          <path d="M0 48C320 6 580 88 920 38C1180 0 1320 44 1440 24V88H0V48Z" fill="#ffffff" />
+        </svg>
       </section>
 
       {/* Overview */}

@@ -9,13 +9,22 @@ export interface DivisionPanel {
   href: string;
   ctaLabel: string;
   tags: string[];
+  imageSrc: string;
+  imageAlt: string;
+  cardTint: string;
 }
 
 export const HOME_CONTENT = {
-  eyebrow: "HEDEXCO™",
-  heading: "Three Specialized Practices. One Focused Standard.",
+  eyebrow: "HEDEXCO™  •  BIOLOGICAL INSIGHT & GLOBAL COMMERCE",
+  heading: "Harmonizing Clinical Evidence, Genomics & Global Trade.",
   subtitle:
-    "Select a division below to explore our work in Health Economics & Outcomes Research, Oncology Diagnostics in India, and US Market Liaisoning for Exporters.",
+    "From molecular oncology diagnostics in India and health-outcomes consulting to cross-border US market liaisoning—three specialized practices guided by human precision and organic clarity.",
+  heroImageSrc: "/images/biomorphic-hero.png",
+  heroImageAlt:
+    "Abstract translucent biomorphic glass sculpture representing genomics, life sciences, and interconnected global trade",
+  panelsEyebrow: "OUR THREE PRACTICES",
+  panelsHeading: "Choose a specialized practice area",
+  panelsNote: "Three dedicated gateways — zero clutter.",
 } as const;
 
 export const DIVISION_PANELS: DivisionPanel[] = [
@@ -25,10 +34,13 @@ export const DIVISION_PANELS: DivisionPanel[] = [
     eyebrow: "DATA & EVIDENCE",
     title: "Health Economics & Outcomes Research",
     description:
-      "Consulting services in comparative clinical effectiveness, economic evaluation, real-world evidence, and value-based healthcare decision-making.",
+      "Evidence-focused consulting in health economics, real-world evidence, economic evaluation, and value-based healthcare decision-making.",
     href: "/heor",
-    ctaLabel: "Enter HEOR Practice",
-    tags: ["Health Economics", "Real-World Evidence", "Economic Evaluation"],
+    ctaLabel: "Enter HEOR",
+    tags: ["Health Economics", "Real-World Evidence"],
+    imageSrc: "/images/practice-heor.png",
+    imageAlt: "Healthcare research analytics workspace displaying teal statistical curves",
+    cardTint: "#ffffff",
   },
   {
     id: "diagnostics",
@@ -36,10 +48,13 @@ export const DIVISION_PANELS: DivisionPanel[] = [
     eyebrow: "GENOMICS & ONCOLOGY",
     title: "Diagnostics",
     description:
-      "Exclusive distributor in India for the oncology diagnostic products of Eurobio Scientific GmbH, supporting molecular pathology and precision oncology.",
+      "Exclusive distributor in India for the oncology diagnostic products of Eurobio Scientific GmbH, backed by approved clinical documentation.",
     href: "/diagnostics",
     ctaLabel: "Enter Diagnostics",
-    tags: ["Eurobio Scientific GmbH", "Oncology", "Exclusive in India"],
+    tags: ["Eurobio Scientific GmbH", "Oncology India"],
+    imageSrc: "/images/practice-diagnostics.png",
+    imageAlt: "Clinical scientist performing precision molecular oncology assay pipetting",
+    cardTint: "#eff7f7",
   },
   {
     id: "exporters",
@@ -47,9 +62,12 @@ export const DIVISION_PANELS: DivisionPanel[] = [
     eyebrow: "GLOBAL TRADE • USA",
     title: "Liaisoning & Business Development for Exporters to USA",
     description:
-      "Liaisoning, business development, and B2B marketing services helping exporters build qualified US buyer relationships across industrial, telecom, life sciences, and lifestyle sectors.",
+      "Commercial representation, buyer sourcing, and B2B marketing for exporters across electronics, telecom, pharma/MedTech, and craft/textiles.",
     href: "/exporters",
-    ctaLabel: "Enter US Exporter Services",
-    tags: ["US Liaisoning", "Business Development", "Export Marketing"],
+    ctaLabel: "Enter US Exporters",
+    tags: ["US Liaisoning", "4 Core Sectors"],
+    imageSrc: "/images/practice-exporters.png",
+    imageAlt: "Modern international shipping port and precision engineering trade corridor at twilight",
+    cardTint: "#ffffff",
   },
 ];

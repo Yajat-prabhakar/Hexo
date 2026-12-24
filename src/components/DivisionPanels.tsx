@@ -1,10 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { DIVISION_PANELS } from "@/data/home";
-import { ThemeBackground } from "@/components/ThemeBackgrounds";
+import { DIVISION_PANELS, HOME_CONTENT } from "@/data/home";
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -12,78 +12,111 @@ export function DivisionPanels() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <ul
-      aria-label="HEDEXCO practice areas"
-      className="grid gap-5 lg:grid-cols-3 lg:gap-6"
-      role="list"
+    <section
+      aria-labelledby="divisions-heading"
+      className="bg-alabaster pb-20 pt-8 sm:pb-24 sm:pt-10"
     >
-      {DIVISION_PANELS.map((panel, index) => (
-        <motion.li
-          key={panel.id}
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.12 + index * 0.08, ease: EASE_OUT }}
-          className="flex"
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-dark">
+              {HOME_CONTENT.panelsEyebrow}
+            </p>
+            <h2
+              id="divisions-heading"
+              className="mt-2 font-heading text-3xl font-semibold leading-tight tracking-tight text-navy sm:text-[34px]"
+            >
+              {HOME_CONTENT.panelsHeading}
+            </h2>
+          </div>
+          <p className="text-sm font-medium text-muted">{HOME_CONTENT.panelsNote}</p>
+        </div>
+
+        {/* Strictly 3 large primary links — Biomorphic rounded organic cards */}
+        <ul
+          aria-label="HEDEXCO practice areas"
+          className="mt-9 grid gap-7 lg:grid-cols-3"
+          role="list"
         >
-          <Link
-            href={panel.href}
-            className="on-dark group relative flex min-h-[390px] w-full flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-navy p-7 text-white shadow-[0_20px_50px_-18px_rgba(3,12,24,0.75)] transition-[border-color,box-shadow,transform] duration-300 hover:border-cyan/80 hover:shadow-[0_28px_60px_-14px_rgba(3,12,24,0.9)] motion-safe:hover:-translate-y-1 sm:min-h-[450px] sm:p-8"
-          >
-            {/* Industry-themed background in the HEDEXCO palette */}
-            <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
-              <ThemeBackground
-                theme={panel.id}
-                className="h-full w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.06]"
-              />
-              {/* Scrim preserving graphic clarity at the top while ensuring WCAG AA+ legibility on copy */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#051427]/96 via-[#071b33]/74 to-[#071b33]/25 transition-opacity duration-300 group-hover:opacity-92" />
-            </div>
-
-            {/* Top row: industry theme badge & sequence index */}
-            <div className="relative z-10 flex items-center justify-between gap-3">
-              <span className="inline-flex items-center rounded-full border border-cyan-soft/45 bg-navy/70 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-cyan-soft backdrop-blur-xs">
-                {panel.eyebrow}
-              </span>
-              <span
-                aria-hidden="true"
-                className="font-heading text-sm font-bold tracking-widest text-white/65"
+          {DIVISION_PANELS.map((panel, index) => (
+            <motion.li
+              key={panel.id}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.48, delay: index * 0.08, ease: EASE_OUT }}
+              className="flex"
+            >
+              <Link
+                href={panel.href}
+                style={{ backgroundColor: panel.cardTint }}
+                className="group flex w-full flex-col overflow-hidden rounded-[28px] border border-border bio-shadow transition-[border-color,box-shadow,transform] duration-300 hover:border-teal/55 hover:bio-shadow-hover motion-safe:hover:-translate-y-1.5"
               >
-                {panel.index}
-              </span>
-            </div>
+                {/* Bespoke studio photography header with organic wave crest */}
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-navy">
+                  <Image
+                    src={panel.imageSrc}
+                    alt={panel.imageAlt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                    className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.05]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-navy/30 via-transparent to-navy/25"
+                  />
 
-            {/* Bottom content stack */}
-            <div className="relative z-10 mt-14 flex flex-col">
-              <h2 className="font-heading text-2xl font-bold leading-snug tracking-tight text-white sm:text-[26px]">
-                {panel.title}
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#d9eaf1] sm:text-[15px]">
-                {panel.description}
-              </p>
-
-              <div className="mt-5 flex flex-wrap gap-2">
-                {panel.tags.map((tag) => (
-                  <span key={tag} className="hedexco-pill-dark">
-                    {tag}
+                  {/* Top-left glass eyebrow pill */}
+                  <span className="absolute left-5 top-5 inline-flex items-center rounded-full border border-cyan-soft/45 bg-navy/80 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#cff6fa] backdrop-blur-xs">
+                    {panel.eyebrow}
                   </span>
-                ))}
-              </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-white/15 pt-5 text-sm font-bold text-white">
-                <span className="transition-colors group-hover:text-cyan-soft">
-                  {panel.ctaLabel}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 transition-all duration-300 group-hover:border-cyan group-hover:bg-teal group-hover:text-white motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
-                >
-                  <ArrowUpRight className="h-4 w-4" />
-                </span>
-              </div>
-            </div>
-          </Link>
-        </motion.li>
-      ))}
-    </ul>
+                  {/* Organic wave mask transitioning photo seamlessly into card body */}
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 420 54"
+                    preserveAspectRatio="none"
+                    className="pointer-events-none absolute -bottom-px left-0 h-11 w-full"
+                  >
+                    <path
+                      d="M0 32C110 0 270 56 420 18V54H0V32Z"
+                      fill={panel.cardTint}
+                    />
+                  </svg>
+                </div>
+
+                {/* Card content stack */}
+                <div className="flex flex-1 flex-col justify-between px-7 pb-7 pt-3">
+                  <div>
+                    <h3 className="font-heading text-[22px] font-semibold leading-snug tracking-tight text-navy sm:text-2xl">
+                      {panel.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-muted">
+                      {panel.description}
+                    </p>
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {panel.tags.map((tag) => (
+                        <span key={tag} className="hedexco-pill">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Tactile pill CTA bar */}
+                  <div className="mt-7 flex items-center justify-between rounded-full bg-navy px-5 py-3 text-[13px] font-bold text-white transition-colors duration-200 group-hover:bg-teal-dark">
+                    <span>{panel.ctaLabel}</span>
+                    <ArrowUpRight
+                      className="h-4 w-4 text-cyan transition-transform duration-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </div>
+                </div>
+              </Link>
+            </motion.li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
