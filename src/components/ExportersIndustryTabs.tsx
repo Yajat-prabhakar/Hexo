@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { CheckCircle2, Cpu, FlaskConical, Radio, Sparkles } from "lucide-react";
+import { Check, Cpu, FlaskConical, Radio, Sparkles } from "lucide-react";
 import type { ExporterIndustry } from "@/data/exporters";
 
 interface ExportersIndustryTabsProps {
@@ -146,26 +146,26 @@ export function ExportersIndustryTabs({ industries }: ExportersIndustryTabsProps
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="rounded-2xl border border-border bg-white p-6 shadow-xs sm:p-8"
+                className="rounded-2xl border border-border border-t-[3px] border-t-teal/80 bg-white p-6 bio-shadow sm:p-8"
               >
                 <div className="grid gap-8 lg:grid-cols-12">
                   <div className="lg:col-span-6">
-                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-light text-teal-dark ring-1 ring-border">
+                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-pill-bg text-teal-dark ring-1 ring-teal/15">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <h3 className="mt-4 font-heading text-2xl font-bold leading-snug text-navy">
+                    <h3 className="mt-4 font-heading text-2xl font-semibold leading-snug tracking-[-0.01em] text-navy">
                       {industry.title}
                     </h3>
                     <p className="mt-1.5 text-sm font-semibold text-teal-dark">
                       {industry.tagline}
                     </p>
-                    <p className="mt-4 text-base leading-relaxed text-body">
+                    <p className="mt-4 text-[15px] leading-[1.72] text-[#3a4f61]">
                       {industry.overview}
                     </p>
 
                     {/* Representative Export Product Segments */}
                     <div className="mt-6">
-                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-navy">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-navy">
                         Representative Export Product Segments
                       </p>
                       <div className="mt-3 flex flex-wrap gap-2">
@@ -179,28 +179,30 @@ export function ExportersIndustryTabs({ industries }: ExportersIndustryTabsProps
                   </div>
 
                   <div className="flex flex-col justify-between gap-5 lg:col-span-6">
-                    <div className="rounded-xl border border-border bg-light p-6">
-                      <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-dark">
+                    <div className="rounded-2xl border border-border/80 bg-seafoam/70 p-6">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-teal-dark">
                         US LIAISONING &amp; BUSINESS DEVELOPMENT SCOPE
                       </p>
                       <ul className="mt-4 space-y-3.5" role="list">
                         {industry.liaisonFocus.map((point) => (
                           <li
                             key={point}
-                            className="flex items-start gap-3 text-sm leading-relaxed text-body"
+                            className="flex items-start gap-3 text-[14px] leading-relaxed text-[#2c3f50]"
                           >
-                            <CheckCircle2
-                              className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark"
+                            <span
                               aria-hidden="true"
-                            />
+                              className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-teal-dark ring-1 ring-teal/20"
+                            >
+                              <Check className="h-3 w-3 stroke-[2.75]" />
+                            </span>
                             <span>{point}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    <p className="rounded-xl border border-border bg-light px-4 py-3.5 text-xs leading-relaxed text-muted">
-                      <strong className="text-navy">Compliance &amp; readiness note:</strong>{" "}
+                    <p className="rounded-r-xl border-l-2 border-teal/55 bg-alabaster px-4 py-3.5 text-xs leading-relaxed text-muted">
+                      <strong className="font-semibold text-navy">Compliance &amp; readiness note:</strong>{" "}
                       {industry.commercialReadiness}
                     </p>
                   </div>

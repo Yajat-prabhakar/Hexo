@@ -17,15 +17,27 @@ export function SectionHeading({
 
   return (
     <div className={`max-w-3xl ${alignClass}`}>
-      <p
-        className={`text-xs font-bold uppercase tracking-[0.16em] ${
-          dark ? "text-cyan-soft" : "text-teal-dark"
+      <div
+        className={`flex items-center gap-2.5 ${
+          align === "center" ? "justify-center" : ""
         }`}
       >
-        {eyebrow}
-      </p>
+        <span
+          aria-hidden="true"
+          className={`h-[2px] w-6 rounded-full ${
+            dark ? "bg-cyan-soft" : "bg-teal"
+          }`}
+        />
+        <p
+          className={`text-xs font-bold uppercase tracking-[0.16em] ${
+            dark ? "text-cyan-soft" : "text-teal-dark"
+          }`}
+        >
+          {eyebrow}
+        </p>
+      </div>
       <h2
-        className={`mt-2.5 font-heading text-3xl font-bold leading-[1.15] tracking-tight sm:text-[34px] ${
+        className={`mt-3 font-heading text-3xl font-semibold leading-[1.16] tracking-[-0.015em] sm:text-[36px] ${
           dark ? "text-white" : "text-navy"
         }`}
       >
@@ -33,8 +45,8 @@ export function SectionHeading({
       </h2>
       {description && (
         <p
-          className={`mt-4 text-base leading-relaxed sm:text-[17px] ${
-            dark ? "text-[#d2e4ec]" : "text-muted"
+          className={`mt-3.5 text-[15.5px] leading-[1.7] sm:text-[17px] ${
+            dark ? "text-[#d4e6ee]" : "text-[#3f5567]"
           }`}
         >
           {description}

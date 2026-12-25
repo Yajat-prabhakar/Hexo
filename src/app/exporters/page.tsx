@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, Info } from "lucide-react";
+import { ArrowLeft, Check, Compass, Handshake, Info, Megaphone } from "lucide-react";
 import { EXPORTERS_CONTENT } from "@/data/exporters";
 import {
   HeroEntrance,
@@ -19,6 +19,12 @@ export const metadata: Metadata = {
   title: EXPORTERS_CONTENT.seo.title,
   description: EXPORTERS_CONTENT.seo.description,
 };
+
+const SERVICE_ICONS = {
+  liaisoning: Handshake,
+  "business-development": Compass,
+  marketing: Megaphone,
+} as const;
 
 export default function ExportersPage() {
   return (
@@ -91,24 +97,38 @@ export default function ExportersPage() {
       </section>
 
       {/* Overview */}
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-white py-20 sm:py-24">
         <div className="mx-auto max-w-[1160px] px-5 sm:px-6">
           <ScrollReveal>
             <SectionHeading
               eyebrow={EXPORTERS_CONTENT.overview.eyebrow}
               heading={EXPORTERS_CONTENT.overview.heading}
             />
-            <div className="mt-6 grid gap-6 lg:grid-cols-12">
-              <div className="space-y-4 text-base leading-relaxed text-body lg:col-span-8">
-                {EXPORTERS_CONTENT.overview.paragraphs.map((para) => (
-                  <p key={para}>{para}</p>
+            <div className="mt-8 grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+              <div className="space-y-4 lg:col-span-8">
+                {EXPORTERS_CONTENT.overview.paragraphs.map((para, idx) => (
+                  <p
+                    key={para}
+                    className={
+                      idx === 0
+                        ? "max-w-[66ch] text-[17px] leading-[1.72] text-navy/90"
+                        : "max-w-[66ch] text-[15.5px] leading-[1.72] text-[#3a4f61]"
+                    }
+                  >
+                    {para}
+                  </p>
                 ))}
               </div>
               <div className="lg:col-span-4">
-                <p className="flex h-full items-start gap-2.5 rounded-xl border border-border bg-light p-5 text-xs leading-relaxed text-muted">
-                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark" aria-hidden="true" />
-                  <span>{EXPORTERS_CONTENT.overview.clientConfirmationNote}</span>
-                </p>
+                <div className="rounded-r-2xl border border-border border-l-[3px] border-l-teal bg-seafoam/80 p-5">
+                  <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-teal-dark">
+                    <Info className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>Engagement Scope Note</span>
+                  </p>
+                  <p className="mt-2.5 text-[13px] leading-relaxed text-[#3f5567]">
+                    {EXPORTERS_CONTENT.overview.clientConfirmationNote}
+                  </p>
+                </div>
               </div>
             </div>
           </ScrollReveal>
@@ -116,7 +136,7 @@ export default function ExportersPage() {
       </section>
 
       {/* Key Industries We Serve (Accessible Interactive Tabs) */}
-      <section className="bg-light py-20 sm:py-24">
+      <section className="bg-seafoam/70 py-20 sm:py-24">
         <div className="mx-auto max-w-[1160px] px-5 sm:px-6">
           <ScrollReveal>
             <SectionHeading
@@ -140,33 +160,53 @@ export default function ExportersPage() {
             />
           </ScrollReveal>
 
-          <StaggerGrid className="mt-10 grid gap-6 md:grid-cols-3">
-            {EXPORTERS_CONTENT.services.items.map((service) => (
-              <StaggerItem key={service.id}>
-                <article className="hedexco-card-hover flex h-full flex-col rounded-2xl border border-border bg-light p-7 hover:border-teal/50">
-                  <h3 className="font-heading text-xl font-bold leading-snug text-navy">
-                    {service.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">
-                    {service.description}
-                  </p>
-                  <ul className="mt-6 space-y-2.5 border-t border-border pt-5" role="list">
-                    {service.capabilities.map((cap) => (
-                      <li
-                        key={cap}
-                        className="flex items-start gap-2.5 text-sm leading-relaxed text-body"
+          <StaggerGrid className="mt-11 grid gap-6 md:grid-cols-3">
+            {EXPORTERS_CONTENT.services.items.map((service, idx) => {
+              const Icon =
+                SERVICE_ICONS[service.id as keyof typeof SERVICE_ICONS] ?? Compass;
+              return (
+                <StaggerItem key={service.id}>
+                  <article className="hedexco-card-hover flex h-full flex-col rounded-2xl border border-border border-t-[3px] border-t-teal/80 bg-white p-7 bio-shadow hover:border-teal/50 hover:border-t-teal">
+                    <div className="flex items-center justify-between gap-3">
+                      <span
+                        aria-hidden="true"
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-pill-bg text-teal-dark ring-1 ring-teal/15"
                       >
-                        <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark"
-                          aria-hidden="true"
-                        />
-                        <span>{cap}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              </StaggerItem>
-            ))}
+                        <Icon className="h-[18px] w-[18px]" />
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="font-heading text-sm font-semibold text-teal-dark/55"
+                      >
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 font-heading text-[20px] font-semibold leading-[1.3] tracking-[-0.01em] text-navy">
+                      {service.title}
+                    </h3>
+                    <p className="mt-2.5 text-[14.5px] leading-[1.68] text-[#3a4f61]">
+                      {service.description}
+                    </p>
+                    <ul className="mt-6 space-y-3 border-t border-border/80 pt-5" role="list">
+                      {service.capabilities.map((cap) => (
+                        <li
+                          key={cap}
+                          className="flex items-start gap-3 text-[14px] leading-relaxed text-[#2c3f50]"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-pill-bg text-teal-dark"
+                          >
+                            <Check className="h-3 w-3 stroke-[2.75]" />
+                          </span>
+                          <span>{cap}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                </StaggerItem>
+              );
+            })}
           </StaggerGrid>
         </div>
       </section>
@@ -183,17 +223,17 @@ export default function ExportersPage() {
             />
           </ScrollReveal>
 
-          <StaggerGrid className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerGrid className="mt-11 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {EXPORTERS_CONTENT.howWeWork.steps.map((item) => (
               <StaggerItem key={item.step}>
-                <article className="flex h-full flex-col rounded-2xl border border-white/12 bg-white/[0.04] p-6">
-                  <span className="font-heading text-sm font-extrabold tracking-widest text-cyan-soft">
-                    PHASE {item.step}
+                <article className="flex h-full flex-col rounded-2xl border border-white/12 border-t-2 border-t-cyan-soft/55 bg-white/[0.04] p-6 transition-colors hover:border-cyan-soft/40 hover:bg-white/[0.07]">
+                  <span className="inline-flex w-fit items-center rounded-full bg-cyan/15 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-cyan-soft">
+                    Phase {item.step}
                   </span>
-                  <h3 className="mt-3 font-heading text-lg font-bold leading-snug text-white">
+                  <h3 className="mt-4 font-heading text-[18px] font-semibold leading-snug text-white">
                     {item.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#cfe2ea]">
+                  <p className="mt-2.5 text-[14px] leading-[1.68] text-[#d6e7ee]">
                     {item.description}
                   </p>
                 </article>
