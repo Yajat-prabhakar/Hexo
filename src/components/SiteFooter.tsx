@@ -5,8 +5,8 @@ import { CONTACT_INFO, SITE_META } from "@/data/site";
 export function SiteFooter() {
   return (
     <footer className="on-dark bg-navy-deep text-[#cbd9e2]">
-      <div className="mx-auto max-w-[1160px] px-5 py-14 sm:px-6">
-        <div className="grid gap-10 border-b border-white/10 pb-10 md:grid-cols-12">
+      <div className="mx-auto max-w-[1160px] px-4 py-10 sm:px-6 sm:py-14">
+        <div className="grid gap-8 border-b border-white/10 pb-8 sm:gap-10 sm:pb-10 md:grid-cols-12">
           <div className="md:col-span-5">
             <p className="font-heading text-lg font-extrabold tracking-tight text-white">
               {SITE_META.brand}
@@ -104,7 +104,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-2 text-xs text-[#95aebd] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-1.5 text-xs text-[#95aebd] sm:mt-8 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
           <p>{SITE_META.copyright}</p>
           <p>Greater Noida, India • Life Sciences, Diagnostics &amp; US Trade Advisory</p>
         </div>

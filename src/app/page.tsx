@@ -16,7 +16,7 @@ export default function HomePage() {
   return (
     <main id="main-content" className="flex-1">
       {/* Prototype 02 — Biomorphic Oceanic Hero (zero competing CTA buttons) */}
-      <section className="on-dark hedexco-hero relative overflow-hidden pb-24 pt-14 sm:pb-28 sm:pt-16 lg:pb-32 lg:pt-20">
+      <section className="on-dark hedexco-hero relative overflow-hidden pb-16 pt-9 sm:pb-28 sm:pt-16 lg:pb-32 lg:pt-20">
         {/* Flowing multi-layer organic cellular wave backdrop */}
         <svg
           aria-hidden="true"
@@ -50,21 +50,21 @@ export default function HomePage() {
           <circle cx="150" cy="135" r="110" fill="#26C7D9" fillOpacity="0.06" />
         </svg>
 
-        <div className="relative z-10 mx-auto max-w-[1200px] px-5 sm:px-6">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6">
+          <div className="grid items-center gap-7 sm:gap-10 lg:grid-cols-12 lg:gap-12">
             <HeroEntrance className="lg:col-span-7">
               <HeroItem>
-                <span className="hedexco-pill-dark text-[11px] uppercase tracking-[0.14em]">
+                <span className="hedexco-pill-dark text-[10px] uppercase tracking-[0.14em] sm:text-[11px]">
                   {HOME_CONTENT.eyebrow}
                 </span>
               </HeroItem>
               <HeroItem>
-                <h1 className="mt-5 font-heading text-4xl font-semibold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[52px]">
+                <h1 className="mt-4 font-heading text-[30px] font-semibold leading-[1.15] tracking-tight text-white sm:mt-5 sm:text-5xl lg:text-[52px]">
                   {HOME_CONTENT.heading}
                 </h1>
               </HeroItem>
               <HeroItem>
-                <p className="mt-5 max-w-xl text-base leading-relaxed text-[#d4e8ee] sm:text-[17px]">
+                <p className="mt-3.5 max-w-xl text-[15px] leading-relaxed text-[#d4e8ee] sm:mt-5 sm:text-[17px]">
                   {HOME_CONTENT.subtitle}
                 </p>
               </HeroItem>
@@ -73,7 +73,7 @@ export default function HomePage() {
             {/* Bespoke Biomorphic Cellular Sculpture visual from Figma Prototype 02 */}
             <HeroEntrance className="lg:col-span-5">
               <HeroItem>
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[32px] border border-cyan-soft/35 bg-navy shadow-[0_28px_60px_-14px_rgba(3,12,24,0.55)]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[22px] border border-cyan-soft/35 bg-navy shadow-[0_28px_60px_-14px_rgba(3,12,24,0.55)] sm:aspect-[4/3] sm:rounded-[32px]">
                   <Image
                     src={HOME_CONTENT.heroImageSrc}
                     alt={HOME_CONTENT.heroImageAlt}
@@ -93,7 +93,7 @@ export default function HomePage() {
           aria-hidden="true"
           viewBox="0 0 1440 96"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute -bottom-px left-0 h-14 w-full sm:h-20"
+          className="pointer-events-none absolute -bottom-px left-0 h-10 w-full sm:h-20"
         >
           <path
             d="M0 54C280 8 530 98 860 44C1130 0 1295 48 1440 24V96H0V54Z"

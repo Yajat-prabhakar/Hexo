@@ -37,7 +37,7 @@ export function SectionHeading({
         </p>
       </div>
       <h2
-        className={`mt-3 font-heading text-3xl font-semibold leading-[1.16] tracking-[-0.015em] sm:text-[36px] ${
+        className={`mt-2.5 font-heading text-[25px] font-semibold leading-[1.18] tracking-[-0.015em] sm:mt-3 sm:text-[36px] ${
           dark ? "text-white" : "text-navy"
         }`}
       >
@@ -45,7 +45,7 @@ export function SectionHeading({
       </h2>
       {description && (
         <p
-          className={`mt-3.5 text-[15.5px] leading-[1.7] sm:text-[17px] ${
+          className={`mt-3 text-[14.5px] leading-[1.68] sm:mt-3.5 sm:text-[17px] sm:leading-[1.7] ${
             dark ? "text-[#d4e6ee]" : "text-[#3f5567]"
           }`}
         >

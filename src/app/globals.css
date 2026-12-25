@@ -207,10 +207,17 @@ dialog.hedexco-modal {
   padding: 0;
   border: 0;
   background: transparent;
-  max-inline-size: min(92dvw, 48rem);
-  max-block-size: 90dvh;
+  max-inline-size: min(94dvw, 48rem);
+  max-block-size: 88dvh;
   inline-size: 100%;
   overflow: visible;
+}
+
+@media (min-width: 640px) {
+  dialog.hedexco-modal {
+    max-inline-size: min(92dvw, 48rem);
+    max-block-size: 90dvh;
+  }
 }
 
 .hedexco-modal-scroll {
@@ -344,11 +351,11 @@ dialog.hedexco-modal::backdrop {
 .hedexco-mobile-popover {
   position: fixed;
   inset: auto;
-  inset-block-start: 4.9rem;
-  inset-inline-end: 1rem;
+  inset-block-start: 4.35rem;
+  inset-inline-end: 0.75rem;
   inline-size: min(88dvw, 22rem);
-  max-inline-size: calc(100dvw - 2rem);
-  max-block-size: calc(100dvh - 6rem);
+  max-inline-size: calc(100dvw - 1.5rem);
+  max-block-size: calc(100dvh - 5.5rem);
   overflow: auto;
   margin: 0;
   border: 1px solid var(--border);

@@ -73,7 +73,11 @@ export function ExportersIndustryTabs({ industries }: ExportersIndustryTabsProps
   };
 
   return (
-    <div className="mt-10">
+    <div className="mt-7 sm:mt-10">
+      {/* Subtle swipe hint on mobile since sector names scroll horizontally */}
+      <p className="mb-2 text-[11px] font-medium text-muted md:hidden">
+        Swipe sideways to explore all sectors →
+      </p>
       {/* Single-row scrollable tablist with scroll-driven edge fade */}
       <div className="border-b border-border">
         <div
@@ -146,29 +150,29 @@ export function ExportersIndustryTabs({ industries }: ExportersIndustryTabsProps
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="rounded-2xl border border-border border-t-[3px] border-t-teal/80 bg-white p-6 bio-shadow sm:p-8"
+                className="rounded-2xl border border-border border-t-[3px] border-t-teal/80 bg-white p-5 bio-shadow sm:p-8"
               >
-                <div className="grid gap-8 lg:grid-cols-12">
+                <div className="grid gap-6 sm:gap-8 lg:grid-cols-12">
                   <div className="lg:col-span-6">
-                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-pill-bg text-teal-dark ring-1 ring-teal/15">
+                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-pill-bg text-teal-dark ring-1 ring-teal/15 sm:h-11 sm:w-11">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <h3 className="mt-4 font-heading text-2xl font-semibold leading-snug tracking-[-0.01em] text-navy">
+                    <h3 className="mt-3.5 font-heading text-xl font-semibold leading-snug tracking-[-0.01em] text-navy sm:mt-4 sm:text-2xl">
                       {industry.title}
                     </h3>
-                    <p className="mt-1.5 text-sm font-semibold text-teal-dark">
+                    <p className="mt-1.5 text-[13.5px] font-semibold text-teal-dark sm:text-sm">
                       {industry.tagline}
                     </p>
-                    <p className="mt-4 text-[15px] leading-[1.72] text-[#3a4f61]">
+                    <p className="mt-3 text-[14.5px] leading-[1.68] text-[#3a4f61] sm:mt-4 sm:text-[15px] sm:leading-[1.72]">
                       {industry.overview}
                     </p>
 
                     {/* Representative Export Product Segments */}
-                    <div className="mt-6">
+                    <div className="mt-5 sm:mt-6">
                       <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-navy">
                         Representative Export Product Segments
                       </p>
-                      <div className="mt-3 flex flex-wrap gap-2">
+                      <div className="mt-2.5 flex flex-wrap gap-1.5 sm:mt-3 sm:gap-2">
                         {industry.productSegments.map((segment) => (
                           <span key={segment} className="hedexco-pill">
                             {segment}
@@ -178,8 +182,8 @@ export function ExportersIndustryTabs({ industries }: ExportersIndustryTabsProps
                     </div>
                   </div>
 
-                  <div className="flex flex-col justify-between gap-5 lg:col-span-6">
-                    <div className="rounded-2xl border border-border/80 bg-seafoam/70 p-6">
+                  <div className="flex flex-col justify-between gap-4 sm:gap-5 lg:col-span-6">
+                    <div className="rounded-2xl border border-border/80 bg-seafoam/70 p-4 sm:p-6">
                       <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-teal-dark">
                         US LIAISONING &amp; BUSINESS DEVELOPMENT SCOPE
                       </p>

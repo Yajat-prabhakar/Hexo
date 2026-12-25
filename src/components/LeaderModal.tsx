@@ -90,10 +90,10 @@ export function LeaderModal({ leader, onClose }: LeaderModalProps) {
           initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          className="flex max-h-[90dvh] flex-col overflow-hidden rounded-[28px] border border-border bg-white shadow-[0_32px_80px_-16px_rgba(7,27,51,0.45)]"
+          className="flex max-h-[88dvh] flex-col overflow-hidden rounded-[22px] border border-border bg-white shadow-[0_32px_80px_-16px_rgba(7,27,51,0.45)] sm:max-h-[90dvh] sm:rounded-[28px]"
         >
           {/* Top branded portrait hero — pinned so any scroll stays cleanly inside the white body */}
-          <div className="on-dark relative shrink-0 overflow-hidden bg-gradient-to-br from-navy via-[#0a3c52] to-teal px-6 pb-9 pt-7 sm:px-8 sm:pb-10 sm:pt-8">
+          <div className="on-dark relative shrink-0 overflow-hidden bg-gradient-to-br from-navy via-[#0a3c52] to-teal px-5 pb-7 pt-6 sm:px-8 sm:pb-10 sm:pt-8">
             {/* Subtle biomorphic cellular background pattern */}
             <svg
               aria-hidden="true"
@@ -119,7 +119,7 @@ export function LeaderModal({ leader, onClose }: LeaderModalProps) {
               autoFocus
               onClick={() => dialogRef.current?.close()}
               aria-label={`Close ${leader.name} profile`}
-              className="absolute right-4 top-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-navy/65 text-white backdrop-blur-xs transition-colors hover:border-cyan hover:bg-navy"
+              className="absolute right-3 top-3 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-navy/65 text-white backdrop-blur-xs transition-colors hover:border-cyan hover:bg-navy sm:right-4 sm:top-4 sm:h-11 sm:w-11"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -127,21 +127,21 @@ export function LeaderModal({ leader, onClose }: LeaderModalProps) {
             {/* Portrait image or crisp branded monogram placeholder */}
             <div className="relative z-10 flex flex-col items-center text-center">
               {leader.photoUrl ? (
-                <div className="relative h-28 w-28 overflow-hidden rounded-[22px] border-2 border-cyan-soft/50 bg-navy shadow-xl sm:h-32 sm:w-32">
+                <div className="relative h-24 w-24 overflow-hidden rounded-[20px] border-2 border-cyan-soft/50 bg-navy shadow-xl sm:h-32 sm:w-32 sm:rounded-[22px]">
                   <Image
                     src={leader.photoUrl}
                     alt={leader.photoAlt}
                     fill
-                    sizes="128px"
+                    sizes="(max-width: 640px) 96px, 128px"
                     className="object-cover"
                   />
                 </div>
               ) : (
                 <div
                   aria-hidden="true"
-                  className="flex h-24 w-24 items-center justify-center rounded-[24px] border border-cyan-soft/45 bg-white/10 shadow-[0_18px_40px_rgba(4,20,38,0.35)] backdrop-blur-md sm:h-28 sm:w-28"
+                  className="flex h-20 w-20 items-center justify-center rounded-[20px] border border-cyan-soft/45 bg-white/10 shadow-[0_18px_40px_rgba(4,20,38,0.35)] backdrop-blur-md sm:h-28 sm:w-28 sm:rounded-[24px]"
                 >
-                  <span className="font-heading text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                  <span className="font-heading text-2xl font-semibold tracking-tight text-white sm:text-4xl">
                     {leader.initials}
                   </span>
                 </div>
@@ -153,7 +153,7 @@ export function LeaderModal({ leader, onClose }: LeaderModalProps) {
               aria-hidden="true"
               viewBox="0 0 640 44"
               preserveAspectRatio="none"
-              className="pointer-events-none absolute -bottom-px left-0 h-6 w-full sm:h-7"
+              className="pointer-events-none absolute -bottom-px left-0 h-5 w-full sm:h-7"
             >
               <path
                 d="M0 24C165 0 375 46 640 14V44H0V24Z"
@@ -163,33 +163,33 @@ export function LeaderModal({ leader, onClose }: LeaderModalProps) {
           </div>
 
           {/* Scrollable modal details (subtle thin scrollbar only when viewport is too short) */}
-          <div className="hedexco-modal-scroll min-h-0 flex-1 overflow-y-auto px-6 pb-7 pt-1 sm:px-9 sm:pb-8">
+          <div className="hedexco-modal-scroll min-h-0 flex-1 overflow-y-auto px-5 pb-6 pt-1 sm:px-9 sm:pb-8">
             <div className="text-center">
               <h1
                 id={titleId}
-                className="font-heading text-2xl font-semibold leading-tight text-navy sm:text-[28px]"
+                className="font-heading text-[22px] font-semibold leading-tight text-navy sm:text-[28px]"
               >
                 {leader.name}
               </h1>
-              <p className="mt-1 text-sm font-semibold uppercase tracking-[0.12em] text-teal-dark">
+              <p className="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-teal-dark sm:text-sm">
                 {leader.designation}
               </p>
             </div>
 
             <div className="mt-4 border-t border-border pt-4">
-              <h2 className="font-sans text-xs font-bold uppercase tracking-[0.14em] text-muted">
+              <h2 className="font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-muted sm:text-xs">
                 Biography
               </h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-body">
+              <p className="mt-2 text-[14px] leading-relaxed text-body sm:text-[15px]">
                 {leader.bio}
               </p>
             </div>
 
-            <div className="mt-5">
-              <h2 className="font-sans text-xs font-bold uppercase tracking-[0.14em] text-muted">
+            <div className="mt-4 sm:mt-5">
+              <h2 className="font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-muted sm:text-xs">
                 Key Expertise
               </h2>
-              <div className="mt-2.5 flex flex-wrap gap-2">
+              <div className="mt-2.5 flex flex-wrap gap-1.5 sm:gap-2">
                 {leader.expertise.map((item) => (
                   <span key={item} className="hedexco-pill">
                     {item}
@@ -204,14 +204,14 @@ export function LeaderModal({ leader, onClose }: LeaderModalProps) {
                   href={leader.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-navy px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-teal-dark"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-navy px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-teal-dark sm:w-auto"
                 >
                   <span>View Verified LinkedIn Profile</span>
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 </a>
               ) : (
-                <p className="flex items-center gap-2 text-xs text-muted">
-                  <Info className="h-4 w-4 shrink-0 text-teal-dark" aria-hidden="true" />
+                <p className="flex items-start gap-2 text-xs text-muted sm:items-center">
+                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark sm:mt-0" aria-hidden="true" />
                   <span>Official portrait &amp; LinkedIn profile link: [CLIENT TO CONFIRM]</span>
                 </p>
               )}
@@ -219,7 +219,7 @@ export function LeaderModal({ leader, onClose }: LeaderModalProps) {
               <button
                 type="button"
                 onClick={() => dialogRef.current?.close()}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-border bg-alabaster px-5 py-2 text-sm font-semibold text-navy transition-colors hover:bg-seafoam"
+                className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-border bg-alabaster px-5 py-2 text-sm font-semibold text-navy transition-colors hover:bg-seafoam sm:w-auto"
               >
                 Close
               </button>

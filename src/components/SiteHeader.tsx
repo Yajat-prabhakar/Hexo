@@ -74,15 +74,15 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#ddeceb] bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex h-[76px] max-w-[1200px] items-center justify-between gap-6 px-5 sm:px-6">
+      <div className="mx-auto flex h-[64px] max-w-[1200px] items-center justify-between gap-4 px-4 sm:h-[76px] sm:gap-6 sm:px-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-3 text-[21px] font-extrabold tracking-tight text-navy transition-colors hover:text-teal-dark"
+          className="inline-flex items-center gap-2.5 text-[18px] font-extrabold tracking-tight text-navy transition-colors hover:text-teal-dark sm:gap-3 sm:text-[21px]"
           aria-label="HEDEXCO Home"
         >
           <span
             aria-hidden="true"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-[14px] bg-gradient-to-br from-navy via-teal to-cyan text-xs font-extrabold tracking-wider text-white shadow-xs"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-[11px] bg-gradient-to-br from-navy via-teal to-cyan text-[11px] font-extrabold tracking-wider text-white shadow-xs sm:h-9 sm:w-9 sm:rounded-[14px] sm:text-xs"
           >
             HX
           </span>
@@ -128,7 +128,7 @@ export function SiteHeader() {
             aria-controls={menuId}
             aria-expanded={menuOpen}
             onClick={handleMenuButtonClick}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full border border-border bg-[#f0f7f7] px-4 text-sm font-semibold text-navy transition-colors hover:bg-white md:hidden"
+            className="inline-flex min-h-[42px] min-w-[42px] items-center justify-center gap-1.5 rounded-full border border-border bg-[#f0f7f7] px-3.5 text-sm font-semibold text-navy transition-colors hover:bg-white md:hidden"
           >
             {menuOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
