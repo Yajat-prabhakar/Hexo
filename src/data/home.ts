@@ -19,9 +19,9 @@ export const HOME_CONTENT = {
   heading: "Harmonizing Clinical Evidence, Genomics & Global Trade.",
   subtitle:
     "From molecular oncology diagnostics in India and health-outcomes consulting to cross-border US market liaisoning—three specialized practices guided by human precision and organic clarity.",
-  heroImageSrc: "/images/biomorphic-hero.png",
+  heroImageSrc: "/images/hero-atrium.jpg",
   heroImageAlt:
-    "Abstract translucent biomorphic glass sculpture representing genomics, life sciences, and interconnected global trade",
+    "Modern glass and stone corporate life-sciences atrium at twilight overlooking a calm waterfront skyline",
   panelsEyebrow: "OUR THREE PRACTICES",
   panelsHeading: "Choose a specialized practice area",
   panelsNote: "Three dedicated gateways — zero clutter.",

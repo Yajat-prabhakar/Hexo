@@ -70,7 +70,7 @@ export default function HomePage() {
               </HeroItem>
             </HeroEntrance>
 
-            {/* Bespoke Biomorphic Cellular Sculpture visual from Figma Prototype 02 */}
+            {/* Bespoke corporate architectural visual */}
             <HeroEntrance className="lg:col-span-5">
               <HeroItem>
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[22px] border border-cyan-soft/35 bg-navy shadow-[0_28px_60px_-14px_rgba(3,12,24,0.55)] sm:aspect-[4/3] sm:rounded-[32px]">
@@ -81,6 +81,10 @@ export default function HomePage() {
                     priority
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     className="object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-navy/30 via-transparent to-teal/15"
                   />
                 </div>
               </HeroItem>
