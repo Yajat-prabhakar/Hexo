@@ -21,6 +21,7 @@ export const SITE_META = {
 } as const;
 
 export const PRIMARY_NAV: NavItem[] = [
+  { label: "Home", href: "/", matchExact: true },
   { label: "HEOR", href: "/heor" },
   { label: "Diagnostics", href: "/diagnostics" },
   { label: "Exporters to USA", href: "/exporters" },
